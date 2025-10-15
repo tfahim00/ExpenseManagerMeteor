@@ -1,0 +1,14 @@
+<template name="mainLayout">
+    <div class="min-h-screen bg-gray-100">
+      <!-- Top Navigation -->
+      {{> navigation}}
+      
+      <!-- Main Content Area -->
+      <main class="container mx-auto px-4 py-8">
+        {{> yield}}
+      </main>
+      
+      <!-- Footer -->
+      {{> footer}}
+    </div>
+  </template>

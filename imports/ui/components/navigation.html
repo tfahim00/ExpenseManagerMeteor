@@ -1,0 +1,47 @@
+<template name="navigation">
+    <nav class="bg-white shadow-lg">
+      <div class="container mx-auto px-4">
+        <div class="flex justify-between items-center py-4">
+          <!-- Logo/Brand -->
+          <div class="flex items-center">
+            <h1 class="text-2xl font-bold text-blue-600">Transaction Manager</h1>
+          </div>
+          
+          <!-- Navigation Links -->
+          <div class="hidden md:flex space-x-6">
+            <a href="{{pathFor 'home'}}" class="nav-link {{isActiveRoute 'home'}}">
+              Dashboard
+            </a>
+            <a href="{{pathFor 'transactions'}}" class="nav-link {{isActiveRoute 'transactions'}}">
+              Transactions
+            </a>
+            <a href="{{pathFor 'categories'}}" class="nav-link {{isActiveRoute 'categories'}}">
+              Categories
+            </a>
+            <a href="{{pathFor 'payees'}}" class="nav-link {{isActiveRoute 'payees'}}">
+              Payees
+            </a>
+            <a href="{{pathFor 'import'}}" class="nav-link {{isActiveRoute 'import'}}">
+              Import
+            </a>
+          </div>
+          
+          <!-- Mobile Menu Button -->
+          <button class="md:hidden" id="mobile-menu-btn">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+          </button>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden pb-4">
+          <a href="{{pathFor 'home'}}" class="block py-2 hover:bg-gray-100">Dashboard</a>
+          <a href="{{pathFor 'transactions'}}" class="block py-2 hover:bg-gray-100">Transactions</a>
+          <a href="{{pathFor 'categories'}}" class="block py-2 hover:bg-gray-100">Categories</a>
+          <a href="{{pathFor 'payees'}}" class="block py-2 hover:bg-gray-100">Payees</a>
+          <a href="{{pathFor 'import'}}" class="block py-2 hover:bg-gray-100">Import</a>
+        </div>
+      </div>
+    </nav>
+  </template>
