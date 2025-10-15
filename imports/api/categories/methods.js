@@ -13,24 +13,24 @@ Meteor.methods({
       parentId: Match.Maybe(String) // Can be string or null/undefined
     });
 
-    // // Validation: Check if category number already exists
-    // const existing = Categories.findOne({ number: categoryData.number });
-    // if (existing) {
-    //   throw new Meteor.Error('duplicate-number', 'Category number already exists');
-    // }
+    // Validation: Check if category number already exists
+    const existing = Categories.findOne({ number: categoryData.number });
+    if (existing) {
+      throw new Meteor.Error('duplicate-number', 'Category number already exists');
+    }
 
-    // // Validation: If parentId provided, check if parent exists
-    // if (categoryData.parentId) {
-    //   const parent = Categories.findOne(categoryData.parentId);
-    //   if (!parent) {
-    //     throw new Meteor.Error('invalid-parent', 'Parent category not found');
-    //   }
+    // Validation: If parentId provided, check if parent exists
+    if (categoryData.parentId) {
+      const parent = Categories.findOne(categoryData.parentId);
+      if (!parent) {
+        throw new Meteor.Error('invalid-parent', 'Parent category not found');
+      }
 
-    //   // Prevent circular reference: A category cannot be its own parent
-    //   if (categoryData.parentId === categoryData._id) {
-    //     throw new Meteor.Error('circular-reference', 'A category cannot be its own parent');
-    //   }
-    // }
+      // Prevent circular reference: A category cannot be its own parent
+      if (categoryData.parentId === categoryData._id) {
+        throw new Meteor.Error('circular-reference', 'A category cannot be its own parent');
+      }
+    }
 
     // Insert the category
     const categoryId = Categories.insert({
